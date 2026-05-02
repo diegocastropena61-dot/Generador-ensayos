@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de Ensayos</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; background-color: #f4f4f9; }
+        h1 { color: #333; text-align: center; }
+        input { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        button { width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        #resultado { margin-top: 20px; white-space: pre-wrap; background: white; padding: 15px; border-radius: 5px; border: 1px solid #ddd; min-height: 100px; }
+    </style>
+</head>
+<body>
+    <h1>Mi Generador Académico</h1>
+    <input type="text" id="temaInput" placeholder="Escribe el tema de tu ensayo...">
+    <button onclick="generar()">Generar Ensayo</button>
+    <div id="resultado">El ensayo aparecerá aquí...</div>
+
+    <script>
+        async function generar() {
+            const tema = document.getElementById('temaInput').value;
+            const cajaResultado = document.getElementById('resultado');
+            
+            if (!tema) {
+                alert("Escribe un tema");
+                return;
+            }
+
+            cajaResultado.innerText = "Generando...";
+
+            try {
+                const response = await fetch('/generar-ensayo', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tema: tema })
+                });
+                const data = await response.json();
+                cajaResultado.innerText = data.resultado;
+            } catch (error) {
+                cajaResultado.innerText = "Error al conectar con el servidor.";
+            }
+        }
+    </script>
+</body>
+</html>
